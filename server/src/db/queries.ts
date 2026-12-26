@@ -418,7 +418,7 @@ export class Repository {
       currentStriker: lastBall ? lastBall.batter : null,
       currentNonStriker: lastBall ? lastBall.nonStriker : null,
       currentBowler: lastBall ? lastBall.bowler : null,
-      recentBalls: currentBalls.slice(-30).reverse(),
+      recentBalls: currentBalls.slice(-60).reverse(),
       overTotals,
       inningsSummaries: this.getInningsSummaries(matchId, summary.round),
       partnership: computeCurrentPartnership(currentBalls),

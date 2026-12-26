@@ -40,10 +40,10 @@ export function EventFlash({ event }: EventFlashProps) {
       key={event.id}
       role="status"
       aria-live="assertive"
-      className="pointer-events-none fixed inset-x-0 top-16 z-40 flex justify-center px-3 sm:top-[70px]"
+      className="pointer-events-none fixed bottom-20 right-3 z-40 flex justify-end px-1 sm:right-5 lg:bottom-5"
     >
       <div
-        className={`animate-ball-pop flex max-w-md items-center gap-3 rounded-2xl border px-4 py-2.5 shadow-2xl backdrop-blur-md ${styles.wrap}`}
+        className={`animate-ball-pop flex max-w-sm items-center gap-3 rounded-2xl border px-4 py-2.5 shadow-2xl backdrop-blur-md ${styles.wrap}`}
       >
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-black/20">
           <Icon className="h-4 w-4" />

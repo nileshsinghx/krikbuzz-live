@@ -125,24 +125,23 @@ export function useLiveMatch(
 
     Promise.all([
       refreshDetail(),
-      api.getBallsSince(matchId, 0).catch(() => null),
       api.getChat(matchId).catch(() => null),
       api.getLeaderboard(matchId).catch(() => null),
       api.health().catch(() => null),
-    ]).then(([matchData, ballsData, chatData, lbData, healthData]) => {
+    ]).then(([matchData, chatData, lbData, healthData]) => {
       if (!active) return;
       if (healthData && typeof healthData.wsClients === 'number') {
         setLiveViewers(Math.max(1, healthData.wsClients));
       }
-      if (ballsData?.balls) {
-        const sorted = [...ballsData.balls].sort((a, b) => b.seq - a.seq);
-        setBalls(sorted.slice(0, 120));
-        if (ballsData.lastSeq > lastSeqRef.current) {
-          lastSeqRef.current = ballsData.lastSeq;
-          setLastSeq(ballsData.lastSeq);
+      // Hydrate directly from match detail's current-round recentBalls so seq > 500
+      // always shows the full latest ball-by-ball feed, Recent strip, and Over Blocks!
+      if (matchData?.recentBalls) {
+        const sorted = [...matchData.recentBalls].sort((a, b) => b.seq - a.seq);
+        setBalls(sorted);
+        if (matchData.lastSeq > lastSeqRef.current) {
+          lastSeqRef.current = matchData.lastSeq;
+          setLastSeq(matchData.lastSeq);
         }
-      } else if (matchData?.recentBalls) {
-        setBalls(matchData.recentBalls);
       }
       if (chatData?.messages) setChat(chatData.messages);
       if (lbData?.leaderboard) setLeaderboard(lbData.leaderboard);

@@ -65,7 +65,7 @@ export function BallFeed({ balls, summaries, replayedSeqs }: BallFeedProps) {
               Waiting for the next delivery...
             </div>
           ) : (
-            balls.map((ball, idx) => (
+            balls.slice(0, 60).map((ball, idx) => (
               <article
                 key={ball.seq}
                 className={`flex gap-3 px-4 py-3 transition hover:bg-white/[0.03] ${idx === 0 ? 'animate-ball-pop bg-emerald-500/[0.04]' : ''}`}
