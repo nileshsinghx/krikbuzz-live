@@ -1,0 +1,25 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Krikbuzz Live - real-time cricket match centre with WebSocket replay, predictions, moderated fan chat, and grounded AI",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=server run dev",
+    "dev:client": "npm --workspace=client run dev",
+    "build": "npm --workspace=client run build && npm --workspace=server run build",
+    "build:client": "npm --workspace=client run build",
+    "build:server": "npm --workspace=server run build",
+    "start": "npm --workspace=server run start",
+    "test": "npm run test:unit && npm run test:contract",
+    "test:unit": "node --import tsx --test tests/unit.test.ts",
+    "test:contract": "node --import tsx --test tests/contract.test.ts"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
