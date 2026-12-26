@@ -81,7 +81,8 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 }
 
 export const api = {
-  health: () => request<{ status: string; aiProvider?: string; bus?: string }>('/api/health'),
+  health: () =>
+    request<{ status: string; aiProvider?: string; bus?: string; wsClients?: number }>('/api/health'),
 
   signup: (email: string, password: string, name: string) =>
     request<{ token: string; user: UserPublic }>('/api/auth/signup', {

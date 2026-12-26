@@ -1,9 +1,10 @@
-import { Flame, MapPin, Trophy } from 'lucide-react';
+import { Eye, Flame, MapPin, Trophy } from 'lucide-react';
 import type { BallEvent, MatchDetail } from '../types';
 
 interface ScoreboardProps {
   match: MatchDetail;
   recentBalls: BallEvent[];
+  liveViewers: number;
 }
 
 function ballBadgeClass(label: string, isWicket: boolean): string {
@@ -25,7 +26,7 @@ function ballBadgeClass(label: string, isWicket: boolean): string {
   return 'bg-white/10 text-slate-100 border-white/15';
 }
 
-export function Scoreboard({ match, recentBalls }: ScoreboardProps) {
+export function Scoreboard({ match, recentBalls, liveViewers }: ScoreboardProps) {
   const { score } = match;
   const currentRoundBalls = recentBalls
     .filter((b) => b.round === match.round && b.innings === match.innings)
@@ -63,15 +64,25 @@ export function Scoreboard({ match, recentBalls }: ScoreboardProps) {
             <span className="truncate">{match.venue}</span>
           </span>
         </div>
-        <span className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
-          {match.status === 'innings_break'
-            ? 'Innings Break'
-            : match.status === 'completed'
-              ? 'Match Complete'
-              : match.paused
-                ? 'Paused'
-                : `${match.innings === 1 ? '1st' : '2nd'} Innings`}
-        </span>
+        <div className="flex items-center gap-2">
+          <span
+            className="inline-flex items-center gap-1 rounded-full border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-300 tabular-nums"
+            aria-label={`${liveViewers} fans watching live`}
+          >
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-rose-400" />
+            <Eye className="h-3 w-3" />
+            {liveViewers} live
+          </span>
+          <span className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
+            {match.status === 'innings_break'
+              ? 'Innings Break'
+              : match.status === 'completed'
+                ? 'Match Complete'
+                : match.paused
+                  ? 'Paused'
+                  : `${match.innings === 1 ? '1st' : '2nd'} Innings`}
+          </span>
+        </div>
       </div>
 
       {/* Main Score Display */}

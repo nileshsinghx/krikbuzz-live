@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from './hooks/useAuth';
 import { useLiveMatch } from './hooks/useLiveMatch';
+import { useTheme } from './hooks/useTheme';
 import { api } from './api';
 import { Header } from './components/Header';
 import { Scoreboard } from './components/Scoreboard';
@@ -32,6 +33,7 @@ type MobileTab = 'live' | 'charts' | 'predict' | 'chat' | 'ask' | 'stats';
 
 export default function App() {
   const { user, login, signup, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const [authOpen, setAuthOpen] = useState(false);
   const [opsOpen, setOpsOpen] = useState(false);
   const [mainTab, setMainTab] = useState<MainTab>('live');
@@ -69,6 +71,8 @@ export default function App() {
         setMobileTab('stats');
       } else if (e.key === 'm' || e.key === 'M') {
         setSfxEnabled((v) => !v);
+      } else if (e.key === 't' || e.key === 'T') {
+        toggleTheme();
       } else if (e.key === '/') {
         e.preventDefault();
         setSideTab('ask');
@@ -80,7 +84,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [authOpen, opsOpen]);
+  }, [authOpen, opsOpen, toggleTheme]);
 
   const handleToggleWicketAlerts = async () => {
     if (wicketAlerts) {
@@ -119,12 +123,15 @@ export default function App() {
       <Header
         status={live.status}
         lastSeq={live.lastSeq}
+        liveViewers={live.liveViewers}
         latencyMs={live.latencyMs}
         replayedCount={live.replayedCount}
         dropCountdown={live.dropCountdown}
         user={user}
         wicketAlerts={wicketAlerts}
         sfxEnabled={sfxEnabled}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         onToggleWicketAlerts={handleToggleWicketAlerts}
         onToggleSfx={() => setSfxEnabled((v) => !v)}
         onSimulateDrop={() => live.simulateNetworkDrop(6)}
@@ -159,7 +166,7 @@ export default function App() {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             {/* Left / Primary Broadcast Column */}
             <div className="space-y-4 lg:col-span-7 xl:col-span-8">
-              <Scoreboard match={live.detail} recentBalls={live.balls} />
+              <Scoreboard match={live.detail} recentBalls={live.balls} liveViewers={live.liveViewers} />
 
               {user?.role === 'admin' && (
                 <AdminControls matchId={matchId} paused={live.detail.paused} />
@@ -215,6 +222,7 @@ export default function App() {
                     Shortcuts: <kbd className="rounded bg-white/10 px-1 py-0.5 font-mono text-slate-300">1</kbd>–
                     <kbd className="rounded bg-white/10 px-1 py-0.5 font-mono text-slate-300">3</kbd> tabs ·{' '}
                     <kbd className="rounded bg-white/10 px-1 py-0.5 font-mono text-slate-300">/</kbd> Ask AI ·{' '}
+                    <kbd className="rounded bg-white/10 px-1 py-0.5 font-mono text-slate-300">T</kbd> Theme ·{' '}
                     <kbd className="rounded bg-white/10 px-1 py-0.5 font-mono text-slate-300">M</kbd> SFX
                   </span>
                 </div>

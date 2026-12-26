@@ -206,6 +206,7 @@ export type WsServerMessage =
   | { type: 'chat'; matchId: string; message: ChatMessage }
   | { type: 'leaderboard'; matchId: string; leaderboard: LeaderboardEntry[] }
   | { type: 'prediction_distribution'; matchId: string; distribution: PredictionDistribution }
+  | { type: 'viewers'; matchId: string; count: number }
   | { type: 'innings_summary'; matchId: string; data: InningsSummaryData }
   | { type: 'match_state'; matchId: string; match: MatchSummary }
   | { type: 'pong'; ts: number; clientTs?: number }

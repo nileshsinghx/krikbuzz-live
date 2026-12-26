@@ -82,6 +82,7 @@ export class WebSocketHub {
       this.rooms.set(matchId, room);
     }
     room.add(client);
+    this.broadcastViewerCount(matchId);
 
     ws.on('pong', () => {
       client.alive = true;
@@ -103,10 +104,12 @@ export class WebSocketHub {
       if (room && room.size === 0) {
         this.rooms.delete(matchId);
       }
+      this.broadcastViewerCount(matchId);
     });
 
     ws.on('error', () => {
       room?.delete(client);
+      this.broadcastViewerCount(matchId);
     });
 
     // Notify client immediately
@@ -196,6 +199,12 @@ export class WebSocketHub {
     if (ws.readyState === WebSocket.OPEN) {
       ws.send(JSON.stringify(payload));
     }
+  }
+
+  private broadcastViewerCount(matchId: string): void {
+    const count = this.getConnectedCount(matchId);
+    // Emit straight to local room immediately for instant UI responsiveness
+    this.broadcastToRoom(matchId, { type: 'viewers', matchId, count });
   }
 
   getConnectedCount(matchId?: string): number {

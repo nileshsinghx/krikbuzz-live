@@ -12,6 +12,7 @@
       radial-gradient(ellipse 80% 50% at 50% -15%, rgba(16, 185, 129, 0.16), transparent 65%),
       #07110d;
     min-height: 100dvh;
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
   button:focus-visible,
@@ -59,9 +60,173 @@
   background: transparent;
 }
 .thin-scroll::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.22);
+  background: rgba(148, 163, 184, 0.25);
   border-radius: 999px;
 }
 .thin-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.45);
+}
+
+/* =========================================================
+   LIGHT (DAY STADIUM) THEME — data-theme="light"
+   Clean crisp off-white surfaces, elevated cards, WCAG AA+
+   ========================================================= */
+html[data-theme="light"] body {
+  background:
+    radial-gradient(ellipse 85% 45% at 50% -10%, rgba(16, 185, 129, 0.14), transparent 60%),
+    #f1f6f3 !important;
+  color: #0f1f1a !important;
+}
+
+html[data-theme="light"] .min-h-dvh {
+  color: #0f1f1a;
+}
+
+/* Header & Mobile Nav */
+html[data-theme="light"] header {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-bottom-color: rgba(5, 150, 105, 0.18) !important;
+  box-shadow: 0 1px 12px rgba(15, 31, 26, 0.05);
+}
+
+html[data-theme="light"] nav {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-top-color: rgba(5, 150, 105, 0.18) !important;
+  box-shadow: 0 -2px 14px rgba(15, 31, 26, 0.06);
+}
+
+/* Primary Cards & Scoreboard Hero */
+html[data-theme="light"] .bg-\[\#0c1a15\] {
+  background-color: #ffffff !important;
+  border-color: rgba(15, 31, 26, 0.1) !important;
+  box-shadow: 0 6px 24px -10px rgba(15, 31, 26, 0.12), 0 1px 3px rgba(15, 31, 26, 0.05);
+}
+
+html[data-theme="light"] section[aria-label="Live scoreboard"] {
+  background: linear-gradient(135deg, #ffffff 0%, #effaf4 55%, #e5f5ec 100%) !important;
+  border-color: rgba(5, 150, 105, 0.28) !important;
+  box-shadow: 0 12px 32px -12px rgba(5, 150, 105, 0.2), 0 2px 6px rgba(15, 31, 26, 0.05);
+}
+
+/* Inner panels & inputs */
+html[data-theme="light"] .bg-black\/20,
+html[data-theme="light"] .bg-black\/25,
+html[data-theme="light"] .bg-black\/30 {
+  background-color: #f3f8f5 !important;
+  border-color: rgba(15, 31, 26, 0.09) !important;
+}
+
+html[data-theme="light"] .bg-white\/5,
+html[data-theme="light"] .bg-white\/10,
+html[data-theme="light"] .bg-white\/15 {
+  background-color: rgba(15, 31, 26, 0.06) !important;
+}
+
+html[data-theme="light"] .hover\:bg-white\/\[0\.03\]:hover,
+html[data-theme="light"] .hover\:bg-white\/\[0\.02\]:hover,
+html[data-theme="light"] .hover\:bg-white\/10:hover {
+  background-color: rgba(15, 31, 26, 0.045) !important;
+}
+
+/* Borders & dividers */
+html[data-theme="light"] .border-white\/5,
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/15 {
+  border-color: rgba(15, 31, 26, 0.1) !important;
+}
+
+html[data-theme="light"] .divide-white\/5 > :not(:first-child) {
+  border-color: rgba(15, 31, 26, 0.08) !important;
+}
+
+/* Typography hierarchy */
+html[data-theme="light"] .text-white {
+  color: #0f1f1a !important;
+}
+html[data-theme="light"] .text-slate-100 {
+  color: #162922 !important;
+}
+html[data-theme="light"] .text-slate-200 {
+  color: #253d34 !important;
+}
+html[data-theme="light"] .text-slate-300 {
+  color: #3b554b !important;
+}
+html[data-theme="light"] .text-slate-400 {
+  color: #546e64 !important;
+}
+html[data-theme="light"] .text-slate-500 {
+  color: #657f75 !important;
+}
+
+/* Preserve white text on solid colored pills/buttons/banners */
+html[data-theme="light"] .bg-rose-500,
+html[data-theme="light"] .bg-rose-500 *,
+html[data-theme="light"] .bg-emerald-500.text-white,
+html[data-theme="light"] .bg-amber-700,
+html[data-theme="light"] .from-emerald-500.to-teal-700,
+html[data-theme="light"] .from-emerald-500.to-teal-700 *,
+html[data-theme="light"] .from-rose-600\/95,
+html[data-theme="light"] .from-rose-600\/95 *,
+html[data-theme="light"] .from-emerald-600\/95,
+html[data-theme="light"] .from-emerald-600\/95 *,
+html[data-theme="light"] .from-sky-600\/95,
+html[data-theme="light"] .from-sky-600\/95 *,
+html[data-theme="light"] .text-white[style*="background-color"] {
+  color: #ffffff !important;
+}
+
+/* High-contrast accent text in light mode */
+html[data-theme="light"] .text-emerald-200,
+html[data-theme="light"] .text-emerald-300 {
+  color: #047857 !important;
+}
+html[data-theme="light"] .text-emerald-400,
+html[data-theme="light"] .text-emerald-400\/90 {
+  color: #059669 !important;
+}
+html[data-theme="light"] .text-amber-200,
+html[data-theme="light"] .text-amber-300 {
+  color: #b45309 !important;
+}
+html[data-theme="light"] .text-sky-200,
+html[data-theme="light"] .text-sky-300 {
+  color: #0369a1 !important;
+}
+html[data-theme="light"] .text-rose-100,
+html[data-theme="light"] .text-rose-200,
+html[data-theme="light"] .text-rose-300 {
+  color: #be123c !important;
+}
+
+/* Inputs */
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select {
+  background-color: #ffffff !important;
+  color: #0f1f1a !important;
+  border-color: rgba(15, 31, 26, 0.16) !important;
+}
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #7c938a !important;
+}
+
+/* Modal backdrop keeps dark veil for focus */
+html[data-theme="light"] [role="dialog"] {
+  background-color: rgba(15, 31, 26, 0.45) !important;
+}
+
+/* SVG chart readability in light mode */
+html[data-theme="light"] svg text[fill="#94a3b8"] {
+  fill: #4c645b;
+}
+html[data-theme="light"] svg text[fill="#e2e8f0"] {
+  fill: #0f1f1a;
+}
+html[data-theme="light"] svg line[stroke="rgba(255,255,255,0.08)"] {
+  stroke: rgba(15, 31, 26, 0.1);
+}
+html[data-theme="light"] svg circle[stroke="#0c1a15"] {
+  stroke: #ffffff;
 }

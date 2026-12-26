@@ -10,19 +10,26 @@ import {
   Volume2,
   VolumeX,
   Activity,
+  Sun,
+  Moon,
+  Eye,
 } from 'lucide-react';
 import type { ConnectionStatus } from '../hooks/useLiveMatch';
+import type { ThemeMode } from '../hooks/useTheme';
 import type { UserPublic } from '../types';
 
 interface HeaderProps {
   status: ConnectionStatus;
   lastSeq: number;
+  liveViewers: number;
   latencyMs: number | null;
   replayedCount: number;
   dropCountdown: number;
   user: UserPublic | null;
   wicketAlerts: boolean;
   sfxEnabled: boolean;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
   onToggleWicketAlerts: () => void;
   onToggleSfx: () => void;
   onSimulateDrop: () => void;
@@ -34,12 +41,15 @@ interface HeaderProps {
 export function Header({
   status,
   lastSeq,
+  liveViewers,
   latencyMs,
   replayedCount,
   dropCountdown,
   user,
   wicketAlerts,
   sfxEnabled,
+  theme,
+  onToggleTheme,
   onToggleWicketAlerts,
   onToggleSfx,
   onSimulateDrop,
@@ -101,6 +111,13 @@ export function Header({
                 <StatusIcon className={`h-2.5 w-2.5 ${status === 'reconnecting' || status === 'connecting' ? 'animate-spin' : ''}`} />
                 {statusMeta.label}
               </span>
+              <span
+                className="hidden items-center gap-1 rounded-full border border-rose-500/25 bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-300 tabular-nums sm:inline-flex"
+                title="Active live viewers connected via WebSocket"
+              >
+                <Eye className="h-2.5 w-2.5" />
+                {liveViewers} watching
+              </span>
             </div>
             <p className="truncate text-[11px] text-slate-400 tabular-nums">
               {dropCountdown > 0 ? (
@@ -122,6 +139,16 @@ export function Header({
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            title={theme === 'dark' ? 'Switch to Light (Day) mode (T)' : 'Switch to Dark (Night) mode (T)'}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-amber-300 transition hover:border-amber-400/40 hover:bg-amber-400/10"
+          >
+            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+
           <button
             type="button"
             onClick={onOpenOps}

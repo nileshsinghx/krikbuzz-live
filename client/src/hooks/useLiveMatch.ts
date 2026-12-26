@@ -47,6 +47,7 @@ export function useLiveMatch(
   const [distribution, setDistribution] = useState<PredictionDistribution | null>(null);
   const [status, setStatus] = useState<ConnectionStatus>('connecting');
   const [lastSeq, setLastSeq] = useState<number>(0);
+  const [liveViewers, setLiveViewers] = useState<number>(1);
   const [latencyMs, setLatencyMs] = useState<number | null>(null);
   const [replayedCount, setReplayedCount] = useState<number>(0);
   const [replayedSeqs, setReplayedSeqs] = useState<Set<number>>(() => new Set());
@@ -127,8 +128,12 @@ export function useLiveMatch(
       api.getBallsSince(matchId, 0).catch(() => null),
       api.getChat(matchId).catch(() => null),
       api.getLeaderboard(matchId).catch(() => null),
-    ]).then(([matchData, ballsData, chatData, lbData]) => {
+      api.health().catch(() => null),
+    ]).then(([matchData, ballsData, chatData, lbData, healthData]) => {
       if (!active) return;
+      if (healthData && typeof healthData.wsClients === 'number') {
+        setLiveViewers(Math.max(1, healthData.wsClients));
+      }
       if (ballsData?.balls) {
         const sorted = [...ballsData.balls].sort((a, b) => b.seq - a.seq);
         setBalls(sorted.slice(0, 120));
@@ -310,6 +315,8 @@ export function useLiveMatch(
             setLeaderboard(msg.leaderboard);
           } else if (msg.type === 'prediction_distribution') {
             setDistribution(msg.distribution);
+          } else if (msg.type === 'viewers') {
+            setLiveViewers(Math.max(1, msg.count));
           } else if (msg.type === 'innings_summary') {
             setSummaries((prev) => {
               const filtered = prev.filter(
@@ -405,6 +412,7 @@ export function useLiveMatch(
     distribution,
     status,
     lastSeq,
+    liveViewers,
     latencyMs,
     replayedCount,
     replayedSeqs,
